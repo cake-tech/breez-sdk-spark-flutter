@@ -7819,6 +7819,7 @@ const _: fn() = || {
         let _: String = RecoverFundsLeaf.leaf_id;
         let _: u64 = RecoverFundsLeaf.value_sats;
         let _: crate::models::RecoveryMethod = RecoverFundsLeaf.method;
+        let _: Option<u32> = RecoverFundsLeaf.timelock_blocks;
     }
     {
         let RecoverFundsRequest = None::<crate::models::RecoverFundsRequest>.unwrap();
@@ -14588,10 +14589,12 @@ impl SseDecode for crate::models::RecoverFundsLeaf {
         let mut var_leafId = <String>::sse_decode(deserializer);
         let mut var_valueSats = <u64>::sse_decode(deserializer);
         let mut var_method = <crate::models::RecoveryMethod>::sse_decode(deserializer);
+        let mut var_timelockBlocks = <Option<u32>>::sse_decode(deserializer);
         return crate::models::RecoverFundsLeaf {
             leaf_id: var_leafId,
             value_sats: var_valueSats,
             method: var_method,
+            timelock_blocks: var_timelockBlocks,
         };
     }
 }
@@ -22639,6 +22642,7 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<crate::models::RecoverFundsLea
             self.0.leaf_id.into_into_dart().into_dart(),
             self.0.value_sats.into_into_dart().into_dart(),
             self.0.method.into_into_dart().into_dart(),
+            self.0.timelock_blocks.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -29609,6 +29613,7 @@ impl SseEncode for crate::models::RecoverFundsLeaf {
         <String>::sse_encode(self.leaf_id, serializer);
         <u64>::sse_encode(self.value_sats, serializer);
         <crate::models::RecoveryMethod>::sse_encode(self.method, serializer);
+        <Option<u32>>::sse_encode(self.timelock_blocks, serializer);
     }
 }
 

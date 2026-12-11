@@ -4633,11 +4633,17 @@ class RecoverFundsLeaf {
   final String leafId;
   final BigInt valueSats;
   final RecoveryMethod method;
+  final int? timelockBlocks;
 
-  const RecoverFundsLeaf({required this.leafId, required this.valueSats, required this.method});
+  const RecoverFundsLeaf({
+    required this.leafId,
+    required this.valueSats,
+    required this.method,
+    this.timelockBlocks,
+  });
 
   @override
-  int get hashCode => leafId.hashCode ^ valueSats.hashCode ^ method.hashCode;
+  int get hashCode => leafId.hashCode ^ valueSats.hashCode ^ method.hashCode ^ timelockBlocks.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -4646,7 +4652,8 @@ class RecoverFundsLeaf {
           runtimeType == other.runtimeType &&
           leafId == other.leafId &&
           valueSats == other.valueSats &&
-          method == other.method;
+          method == other.method &&
+          timelockBlocks == other.timelockBlocks;
 }
 
 class RecoverFundsRequest {

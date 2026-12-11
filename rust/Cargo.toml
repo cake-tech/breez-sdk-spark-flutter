@@ -20,7 +20,7 @@ crate-type = ["cdylib", "staticlib"]
 anyhow = "1.0.102"
 async-trait = "0.1.88"
 # Replaced with release commit during publishing
-breez-sdk-spark = { git = "https://github.com/breez/spark-sdk.git", rev = "6463404a0f1baa50787573955db1a3c609086df8", features = [
+breez-sdk-spark = { git = "https://github.com/cake-tech/spark-sdk.git", rev = "32d9c1502b8cfd54b843233840a66eff8130d096", features = [
     "passkey",
     "sqlite",
 ] }

@@ -438,6 +438,7 @@ pub struct _RecoverFundsLeaf {
     pub leaf_id: String,
     pub value_sats: u64,
     pub method: RecoveryMethod,
+    pub timelock_blocks: Option<u32>,
 }
 
 #[frb(mirror(SkippedLeaf))]

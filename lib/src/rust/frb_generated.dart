@@ -8677,11 +8677,12 @@ class BreezSdkSparkLibApiImpl extends BreezSdkSparkLibApiImplPlatform implements
   RecoverFundsLeaf dco_decode_recover_funds_leaf(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 3) throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    if (arr.length != 4) throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
     return RecoverFundsLeaf(
       leafId: dco_decode_String(arr[0]),
       valueSats: dco_decode_u_64(arr[1]),
       method: dco_decode_recovery_method(arr[2]),
+      timelockBlocks: dco_decode_opt_box_autoadd_u_32(arr[3]),
     );
   }
 
@@ -15787,7 +15788,13 @@ class BreezSdkSparkLibApiImpl extends BreezSdkSparkLibApiImplPlatform implements
     var var_leafId = sse_decode_String(deserializer);
     var var_valueSats = sse_decode_u_64(deserializer);
     var var_method = sse_decode_recovery_method(deserializer);
-    return RecoverFundsLeaf(leafId: var_leafId, valueSats: var_valueSats, method: var_method);
+    var var_timelockBlocks = sse_decode_opt_box_autoadd_u_32(deserializer);
+    return RecoverFundsLeaf(
+      leafId: var_leafId,
+      valueSats: var_valueSats,
+      method: var_method,
+      timelockBlocks: var_timelockBlocks,
+    );
   }
 
   @protected
@@ -22330,6 +22337,7 @@ class BreezSdkSparkLibApiImpl extends BreezSdkSparkLibApiImplPlatform implements
     sse_encode_String(self.leafId, serializer);
     sse_encode_u_64(self.valueSats, serializer);
     sse_encode_recovery_method(self.method, serializer);
+    sse_encode_opt_box_autoadd_u_32(self.timelockBlocks, serializer);
   }
 
   @protected
